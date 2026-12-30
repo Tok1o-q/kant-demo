@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KANT barber &amp; co. Lublin</title>
+<meta name="description" content="Demo strony barbera od tok1o studio: cennik, wolne terminy i rezerwacja w kilka kliknięć.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EEE7DA;color:#1B1613;font-family:'Manrope',system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+img{display:block;max-width:100%}
+a{color:inherit}
+.serif{font-family:'DM Serif Display',Georgia,serif;font-weight:400}
+.wrap{max-width:1280px;margin:0 auto;padding-left:32px;padding-right:32px}
+.eyebrow{margin:0 0 18px;font-size:12px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:#A1522A}
+.eyebrow.light{color:#D9925F}
+.muted{color:#5E554C}.muted-l{color:#B9AE9F}
+.h1{margin:0;font-size:clamp(54px,7.4vw,112px);line-height:.98;letter-spacing:-.015em}
+.h1 em{font-style:italic;color:#A1522A}
+.h2{margin:0;font-size:clamp(36px,4.4vw,64px);line-height:1.02;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:14px 28px;border-radius:999px;text-decoration:none;font-weight:600;font-size:16px;transition:background .5s,color .5s,border-color .5s,transform .6s cubic-bezier(.2,.7,.1,1)}
+.btn-main{background:#A1522A;color:#FBF6EE;box-shadow:0 14px 34px rgba(161,82,42,.28)}
+.btn-main:hover{background:#86421F;transform:translateY(-2px)}
+.btn-line{border:1px solid rgba(27,22,19,.28);min-height:44px;padding:10px 22px;font-size:15px}
+.btn-line:hover{border-color:#A1522A;color:#A1522A}
+.full{width:100%}
+.link{font-weight:600;text-decoration:none;border-bottom:1px solid rgba(27,22,19,.3);padding:6px 0;transition:border-color .5s,color .5s}
+.link:hover{color:#A1522A;border-color:#A1522A}
+:focus-visible{outline:2px solid #A1522A;outline-offset:3px}
+.hdr{max-width:1280px;margin:0 auto;padding:26px 32px;display:flex;align-items:center;gap:32px}
+.logo{display:flex;align-items:baseline;gap:10px;font-size:30px;letter-spacing:.08em;text-decoration:none}
+.logo span{white-space:nowrap;font-family:'Manrope',sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#5E554C}
+.nav{display:flex;gap:30px;margin-left:auto;font-size:15px}
+.nav a{text-decoration:none;color:#5E554C;transition:color .5s}.nav a:hover{color:#1B1613}
+.hero{max-width:1280px;margin:0 auto;padding:24px 32px 96px;display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:end}
+.hero-text{padding-bottom:24px}
+.lead{max-width:470px;margin:32px 0 0;font-size:19px;color:#4A423B}
+.hero-cta{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:40px}
+.hero-cta .btn-main{min-height:62px;padding:18px 34px;font-size:17px}
+.next{display:flex;align-items:center;gap:10px;margin:28px 0 0;font-size:14px;color:#5E554C}
+.dot{width:8px;height:8px;border-radius:50%;background:#4F8A55;animation:pulse 2.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(79,138,85,.45)}50%{box-shadow:0 0 0 7px rgba(79,138,85,0)}}
+.arch{margin:0;overflow:hidden;border-radius:999px 999px 6px 6px;background:#D9CDBB}
+.arch img{width:100%;height:100%;object-fit:cover}
+.hero-ph{height:min(720px,78vh);min-height:520px}
+.facts{max-width:1280px;margin:0 auto;padding:0 32px 120px;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.facts>div{border-top:1px solid rgba(27,22,19,.18);padding-top:22px}
+.facts p{margin:0;color:#5E554C;font-size:15px}
+.facts .fact-n{font-size:28px;color:#1B1613;margin-bottom:4px}
+.dark{background:#1B1613;color:#EEE7DA}
+.rytual{display:grid;grid-template-columns:.8fr 1fr;gap:96px;align-items:center;padding-top:130px;padding-bottom:130px}
+.rytual-ph{height:640px}
+.steps{list-style:none;margin:56px 0 0;padding:0;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:24px 0;border-top:1px solid rgba(238,231,218,.14)}
+.steps li>span{font-size:26px;color:#D9925F;line-height:1.2}
+.steps h3{margin:0 0 4px;font-size:19px;font-weight:600}
+.steps p{margin:0;color:#B9AE9F;font-size:16px}
+.sect{padding-top:130px;padding-bottom:110px}
+.sect-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:56px}
+.sect-side{max-width:360px;margin:0}
+.builder{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:start}
+.svc-list{display:grid;gap:0;border-top:1px solid rgba(27,22,19,.16)}
+.svc{display:grid;grid-template-columns:28px 1fr auto;gap:20px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:0;border-bottom:1px solid rgba(27,22,19,.16);padding:24px 16px;cursor:pointer;transition:background .5s,padding .6s cubic-bezier(.2,.7,.1,1)}
+.svc:hover{background:rgba(161,82,42,.05)}
+.svc.on{background:#E4D9C6;padding-left:24px}
+.radio{width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(27,22,19,.4);display:flex;align-items:center;justify-content:center;transition:border-color .5s}
+.radio i{width:10px;height:10px;border-radius:50%;background:#A1522A;transform:scale(0);transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.svc.on .radio{border-color:#A1522A}.svc.on .radio i{transform:scale(1)}
+.svc-name{display:block;font-size:20px;font-weight:600}
+.svc-tag{display:inline-block;margin-left:10px;padding:3px 10px;border-radius:999px;background:#A1522A;color:#FBF6EE;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;vertical-align:3px}
+.svc-desc{display:block;margin-top:2px;font-size:15px;color:#5E554C}
+.svc-price{text-align:right;white-space:nowrap}
+.svc-price b{display:block;font-family:'DM Serif Display',serif;font-weight:400;font-size:30px;line-height:1}
+.svc-price span{font-size:13px;color:#5E554C}
+.summary{position:sticky;top:24px;background:#1B1613;color:#EEE7DA;border-radius:6px;padding:40px 36px;box-shadow:0 40px 80px rgba(27,22,19,.18)}
+.summary .eyebrow{color:#D9925F}
+.sum-name{margin:0;font-size:34px;line-height:1.05}
+.sum-meta{margin:10px 0 0;color:#B9AE9F}
+.slots-lbl{margin:32px 0 12px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#B9AE9F}
+.slots{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:28px}
+.slot{min-height:46px;border-radius:999px;border:1px solid rgba(238,231,218,.24);background:transparent;color:#EEE7DA;font:inherit;font-size:15px;cursor:pointer;transition:all .5s}
+.slot:hover{border-color:#D9925F}
+.slot.on{background:#EEE7DA;color:#1B1613;border-color:#EEE7DA}
+.tiny{margin:14px 0 0;text-align:center;font-size:13px;color:#B9AE9F}
+.gallery{display:grid;grid-template-columns:1fr .8fr 1fr;gap:24px;align-items:end;padding-bottom:40px}
+.gallery .ph{height:520px;position:relative}
+.gallery .g2{height:620px}
+.ph img{transition:transform 1.8s cubic-bezier(.2,.7,.1,1)}.ph:hover img{transform:scale(1.04)}
+.ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 24px 22px;background:linear-gradient(transparent,rgba(27,22,19,.75));color:#FBF6EE;font-size:15px}
+.faq-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+.qa{border-top:1px solid rgba(27,22,19,.16)}.qa:last-child{border-bottom:1px solid rgba(27,22,19,.16)}
+.qa summary{list-style:none;cursor:pointer;padding:26px 48px 26px 0;position:relative;font-size:20px;font-weight:600;transition:color .5s}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"";position:absolute;right:8px;top:50%;width:11px;height:11px;border-right:1.5px solid #A1522A;border-bottom:1.5px solid #A1522A;transform:translateY(-70%) rotate(45deg);transition:transform .6s cubic-bezier(.2,.7,.1,1)}
+.qa[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+.qa summary:hover{color:#A1522A}
+.qa p{margin:0 0 26px;max-width:600px;color:#5E554C}
+.book{display:grid;grid-template-columns:1fr 1fr;gap:80px;padding-top:120px;padding-bottom:120px}
+.book-sum{margin:24px 0 32px;font-size:20px;color:#D9925F}
+.fields{display:grid;gap:28px}
+.fields label{display:flex;flex-direction:column;gap:8px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#B9AE9F}
+.fields input{min-height:50px;background:transparent;border:0;border-bottom:1px solid rgba(238,231,218,.3);color:#EEE7DA;font:inherit;font-size:18px;letter-spacing:0;text-transform:none;transition:border-color .5s}
+.fields input:focus{outline:none;border-color:#D9925F}
+.fields .btn-main{margin-top:8px;min-height:62px;border:0;cursor:pointer;font:inherit;font-weight:600;font-size:17px}
+.done{padding:44px;border:1px solid rgba(217,146,95,.5);border-radius:6px}
+.done p{margin:0;color:#B9AE9F}.done .serif{font-size:40px;color:#EEE7DA;margin-bottom:10px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:16px;padding-top:40px;padding-bottom:56px;font-size:13px;color:#5E554C}
+.foot .logo{font-size:24px}
+.fab{position:fixed;right:24px;bottom:24px;z-index:20;animation:fabIn linear both;animation-timeline:scroll(root);animation-range:0px 700px}
+@keyframes fabIn{0%,80%{opacity:0;transform:translateY(16px);pointer-events:none}100%{opacity:1;transform:none}}
+@keyframes heroIn{from{transform:scale(1.08)}to{transform:scale(1)}}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.heroimg{animation:heroIn 3s cubic-bezier(.2,.7,.1,1) both}
+.in1{animation:up 1.2s .3s cubic-bezier(.2,.7,.1,1) both}.in2{animation:up 1.2s .5s cubic-bezier(.2,.7,.1,1) both}.in3{animation:up 1.2s .75s cubic-bezier(.2,.7,.1,1) both}
+.rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% cover 26%}
+@media (max-width:900px){
+.nav{display:none}.hdr .logo span{display:none}.hdr .btn-line{margin-left:auto}
+.hero{grid-template-columns:1fr;gap:40px;padding-bottom:72px}
+.hero-ph{height:460px;min-height:0;order:2}
+.hero-cta .btn-main{width:100%}
+.facts{grid-template-columns:1fr;gap:20px;padding-bottom:80px}
+.rytual,.builder,.faq-wrap,.book{grid-template-columns:1fr;gap:48px}
+.rytual{padding-top:88px;padding-bottom:88px}.rytual-ph{height:420px}
+.sect{padding-top:88px;padding-bottom:72px}
+.summary{position:static}
+.gallery{grid-template-columns:1fr;gap:16px}.gallery .ph,.gallery .g2{height:420px}
+.book{padding-top:88px;padding-bottom:88px}
+.fab{left:16px;right:16px;bottom:16px}
+.svc{grid-template-columns:24px 1fr;padding:20px 8px}.svc.on{padding-left:14px}
+.svc-price{grid-column:2;text-align:left;display:flex;gap:10px;align-items:baseline}
+.svc-price b{display:inline;font-size:26px}
+.wrap,.hdr,.hero,.facts{padding-left:20px;padding-right:20px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="hdr">
+<a href="#top" class="logo serif" aria-label="KANT barber &amp; co., na górę">KANT<span>barber &amp; co.</span></a>
+<nav class="nav" aria-label="Menu"><a href="#rytual">Rytuał</a><a href="#cennik">Cennik</a><a href="#pytania">Pytania</a></nav>
+<a href="#rezerwacja" class="btn btn-line">Zarezerwuj</a>
+</header>
+
+<section id="top" class="hero">
+<div class="hero-text">
+<p class="eyebrow in1">Barber · Lublin, Stare Miasto</p>
+<h1 class="serif h1 in2">Ostry kant.<br><em>Spokojna</em> głowa.</h1>
+<p class="lead in3">Strzyżenie, broda i golenie brzytwą u ludzi, którzy robią to od lat. Umawiasz się na godzinę i siadasz w fotelu o tej godzinie.</p>
+<div class="hero-cta in3">
+<a href="#rezerwacja" class="btn btn-main">Zarezerwuj fotel <span aria-hidden="true">→</span></a>
+<a href="#cennik" class="link">Zobacz cennik</a>
+</div>
+<p class="next in3"><span class="dot" aria-hidden="true"></span>Najbliższy wolny termin: dziś, 16:30</p>
+</div>
+<figure class="hero-ph arch"><img src="assets/hero.jpg" alt="Barber przycina brodę klienta nożyczkami" class="heroimg"></figure>
+</section>
+
+<section class="facts" aria-label="Dlaczego KANT">
+<div><p class="serif fact-n">0 min</p><p>czekania. Wchodzisz o swojej godzinie.</p></div>
+<div><p class="serif fact-n">Gorący ręcznik</p><p>przy każdej brodzie i goleniu.</p></div>
+<div><p class="serif fact-n">Kawa lub piwo</p><p>w cenie wizyty.</p></div>
+</section>
+
+<section id="rytual" class="dark">
+<div class="wrap rytual">
+<figure class="arch rv rytual-ph"><img src="assets/razor.jpg" alt="Barber z tatuażami wykańcza linię włosów brzytwą" loading="lazy"></figure>
+<div class="rytual-text">
+<p class="eyebrow light">Rytuał</p>
+<h2 class="serif h2 rv">Godzina, którą<br>masz tylko dla siebie.</h2>
+<ol class="steps">
+<li class="rv"><span class="serif">01</span><div><h3>Rozmowa</h3><p>Pytamy, jak nosisz włosy na co dzień, i dopiero potem bierzemy nożyczki.</p></div></li>
+<li class="rv"><span class="serif">02</span><div><h3>Strzyżenie</h3><p>Maszynka, nożyczki, brzytwa. Linie równe po obu stronach.</p></div></li>
+<li class="rv"><span class="serif">03</span><div><h3>Gorący ręcznik</h3><p>Zmiękcza zarost i skórę przed brzytwą. Pięć minut ciszy.</p></div></li>
+<li class="rv"><span class="serif">04</span><div><h3>Stylizacja</h3><p>Pokazujemy, jak ułożyć włosy w domu i czego użyć.</p></div></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section id="cennik" class="wrap sect">
+<div class="sect-head">
+<div><p class="eyebrow">Cennik i wolne terminy</p>
+<h2 class="serif h2 rv">Wybierz usługę.<br>Wybierz godzinę.</h2></div>
+<p class="muted sect-side">Cena, którą widzisz, jest ceną, którą płacisz. Bez dopłat za „trudne włosy”.</p>
+</div>
+<div class="builder">
+<div class="svc-list" id="svcs" role="radiogroup" aria-label="Usługa">
+
+</div>
+<aside class="summary rv" aria-live="polite">
+<p class="eyebrow">Twoja wizyta</p>
+<p class="serif sum-name"><span class="js-name"></span></p>
+<p class="sum-meta"><span class="js-meta"></span></p>
+<p class="slots-lbl">Wolne terminy</p>
+<div class="slots" id="slots" role="radiogroup" aria-label="Termin">
+
+</div>
+<a href="#rezerwacja" class="btn btn-main full">Rezerwuję ten termin <span aria-hidden="true">→</span></a>
+<p class="tiny">Płacisz na miejscu, gotówką lub kartą.</p>
+</aside>
+</div>
+</section>
+
+<section class="wrap gallery" aria-label="Wnętrze i praca">
+<figure class="ph arch rv"><img src="assets/interior.jpg" alt="Wnętrze barbera z fotelami i lustrami w ciepłym świetle" loading="lazy"><figcaption>Cztery fotele, zero pośpiechu.</figcaption></figure>
+<figure class="ph arch rv g2"><img src="assets/portrait.jpg" alt="Mężczyzna z przyciętą brodą i krótkimi bokami" loading="lazy"><figcaption>Broda, która trzyma kształt.</figcaption></figure>
+<figure class="ph arch rv"><img src="assets/tools.jpg" alt="Nożyczki i brzytwa na drewnianym blacie" loading="lazy"><figcaption>Narzędzia dezynfekowane po każdym kliencie.</figcaption></figure>
+</section>
+
+<section id="pytania" class="wrap sect faq-wrap">
+<div><p class="eyebrow">Pytania</p><h2 class="serif h2 rv">Zanim usiądziesz<br>w fotelu.</h2></div>
+<div class="faq">
+<details class="qa"><summary>Czy mogę przyjść bez rezerwacji?</summary><p>Tak, jeśli fotel jest wolny. Z rezerwacją masz pewność, że nie czekasz ani minuty.</p></details>
+<details class="qa"><summary>Nie wiem, jaką fryzurę chcę. Co wtedy?</summary><p>Wystarczy zdjęcie z telefonu albo kilka słów. Doradzimy, co pasuje do kształtu twarzy i do tego, ile czasu masz rano.</p></details>
+<details class="qa"><summary>Czy strzyżecie dzieci?</summary><p>Tak, od 6 lat. Najlepiej w pakiecie „Ojciec i syn”, siadacie w fotelach obok siebie.</p></details>
+<details class="qa"><summary>Jak odwołać albo przełożyć wizytę?</summary><p>Napisz SMS lub zadzwoń najpóźniej 3 godziny wcześniej. Bez żadnych opłat.</p></details>
+</div>
+</section>
+
+<section id="rezerwacja" class="dark">
+<div class="wrap book">
+<div class="book-text">
+<p class="eyebrow light">Ostatni krok</p>
+<h2 class="serif h2 rv">Fotel czeka.</h2>
+<p class="book-sum"><span class="js-name"></span> · <span class="js-short"></span></p>
+<p class="muted-l">ul. Grodzka 14, Lublin<br>pon–pt 9:00–20:00, sob 9:00–16:00</p>
+</div>
+<div class="book-form rv">
+<div id="form"></div>
+</div>
+</div>
+</section>
+
+<footer class="wrap foot">
+<span class="logo serif">KANT<span>barber &amp; co.</span></span>
+<span>Demo tok1o studio. Nazwa, ceny i terminy przykładowe, zdjęcia z Unsplash.</span>
+</footer>
+<a href="#rezerwacja" class="btn btn-main fab">Zarezerwuj fotel <span aria-hidden="true">→</span></a>
+</div>
+
+<script>
+const SV=[["combo", "Strzyżenie + broda", "Pełna wizyta z gorącym ręcznikiem.", 150, 75, "Najczęściej wybierane"], ["cut", "Strzyżenie klasyczne", "Nożyczki i maszynka, mycie, stylizacja.", 90, 45, ""], ["fade", "Skin fade", "Przejście od skóry, wykończenie brzytwą.", 110, 60, ""], ["beard", "Broda", "Kształt, kontur brzytwą, gorący ręcznik.", 70, 30, ""], ["shave", "Golenie brzytwą", "Klasyczne golenie na mokro.", 90, 40, ""], ["kids", "Ojciec i syn", "Dwa strzyżenia, fotele obok siebie.", 160, 80, ""]],SL=["Dziś 16:30", "Dziś 18:00", "Jutro 10:00", "Jutro 12:30", "Jutro 15:00", "Pt 11:00"];let st={svc:'combo',slot:'Dziś 16:30',sent:false};
+const $=q=>document.querySelector(q),$$=q=>document.querySelectorAll(q);
+function render(){const c=SV.find(x=>x[0]===st.svc);
+$('#svcs').innerHTML=SV.map(x=>{const on=x[0]===st.svc;return `<button type="button" class="svc${on?' on':''}" role="radio" aria-checked="${on}" data-svc="${x[0]}"><span class="radio"><i></i></span><span><span class="svc-name">${x[1]}${x[5]?`<span class="svc-tag">${x[5]}</span>`:''}</span><span class="svc-desc">${x[2]}</span></span><span class="svc-price"><b>${x[3]} zł</b><span>${x[4]} min</span></span></button>`}).join('');
+$('#slots').innerHTML=SL.map(t=>`<button type="button" class="slot${t===st.slot?' on':''}" role="radio" aria-checked="${t===st.slot}" data-slot="${t}">${t}</button>`).join('');
+const short=st.slot+', '+c[3]+' zł';$$('.js-name').forEach(e=>e.textContent=c[1]);$$('.js-meta').forEach(e=>e.textContent=c[4]+' min · '+c[3]+' zł');$$('.js-short').forEach(e=>e.textContent=short);
+$('#form').innerHTML=st.sent?"<div class=\"done\"><p class=\"serif\">Do zobaczenia.</p><p>Wersja demo. Na prawdziwej stronie rezerwacja trafia od razu do kalendarza barbera, a klient dostaje SMS z potwierdzeniem.</p></div>":`<div class="fields"><label>Imię<input type="text" autocomplete="given-name"></label><label>Telefon<input type="tel" autocomplete="tel"></label><button type="button" class="btn btn-main" id="send">Potwierdzam · ${short}</button></div>`;}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-svc]'),b=e.target.closest('[data-slot]');if(a){st.svc=a.dataset.svc;render();a&&$('[data-svc="'+st.svc+'"]').focus()}if(b){st.slot=b.dataset.slot;render();$('[data-slot="'+st.slot+'"]').focus()}if(e.target.closest('#send')){st.sent=true;render()}});
+render();
+</script>
+</body>
+</html>
