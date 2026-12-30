@@ -69,6 +69,26 @@ a{color:inherit}
 .foot-cols p{margin:0;color:#4A423B;font-size:15px}.foot-cols a{text-decoration:none}.foot-cols a:hover{color:#A1522A}
 .foot-cols .f-h{margin-bottom:8px;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#A1522A}
 .foot-note{display:block;padding-bottom:8px;font-size:13px;color:#5E554C}
+.ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.ln>span{display:inline-block;animation:lineUp 1.4s cubic-bezier(.2,.7,.1,1) both}
+.l1{animation-delay:.25s!important}.l2{animation-delay:.42s!important}
+@keyframes lineUp{from{transform:translateY(105%)}to{transform:none}}
+.heroimg{height:112%!important;animation:heroIn 3s cubic-bezier(.2,.7,.1,1) both,hpar linear both;animation-timeline:auto,scroll(root);animation-range:normal,0px 900px}
+@keyframes hpar{from{translate:0 -6%}to{translate:0 0}}
+.reveal{position:relative;height:calc(min(100vh,880px) * 2.3);view-timeline-name:--rev}
+.rev-stick{position:sticky;top:0;height:min(100vh,880px);overflow:hidden;display:flex;align-items:flex-end}
+.rev-img{position:absolute;inset:0;margin:0;animation:open linear both;animation-timeline:--rev;animation-range:contain 0% contain 55%}
+.rev-img img{width:100%;height:100%;object-fit:cover}
+.rev-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,22,19,0) 30%,rgba(27,22,19,.82))}
+@keyframes open{from{clip-path:inset(10% 33% 10% 33% round 999px 999px 8px 8px)}to{clip-path:inset(0 0 0 0 round 0 0 0 0)}}
+.rev-cap{position:relative;max-width:1280px;width:100%;margin:0 auto;padding:0 32px 80px;color:#FBF6EE;animation:capIn linear both;animation-timeline:--rev;animation-range:contain 35% contain 70%}
+@keyframes capIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.rev-t{margin:0;font-size:clamp(56px,9vw,148px);line-height:.95;letter-spacing:-.015em}
+.pole{height:10px;background:repeating-linear-gradient(-45deg,#A1522A 0 14px,#EEE7DA 14px 28px,#1B1613 28px 42px,#EEE7DA 42px 56px);background-size:79.2px 79.2px;animation:pole 5s linear infinite}
+@keyframes pole{to{background-position:79.2px 0}}
+.gallery .ph img{height:118%;animation:pY linear both;animation-timeline:view();animation-range:cover}
+.gallery .ph:hover img{transform:none}
+@keyframes pY{from{translate:0 0}to{translate:0 -15%}}
 .dark{background:#1B1613;color:#EEE7DA}
 .rytual{display:grid;grid-template-columns:.8fr 1fr;gap:96px;align-items:center;padding-top:130px;padding-bottom:130px}
 .rytual-ph{height:640px}
@@ -132,7 +152,6 @@ a{color:inherit}
 @keyframes fabIn{0%,80%{opacity:0;transform:translateY(16px);pointer-events:none}100%{opacity:1;transform:none}}
 @keyframes heroIn{from{transform:scale(1.08)}to{transform:scale(1)}}
 @keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-.heroimg{animation:heroIn 3s cubic-bezier(.2,.7,.1,1) both}
 .in1{animation:up 1.2s .3s cubic-bezier(.2,.7,.1,1) both}.in2{animation:up 1.2s .5s cubic-bezier(.2,.7,.1,1) both}.in3{animation:up 1.2s .75s cubic-bezier(.2,.7,.1,1) both}
 .rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% cover 26%}
 @media (max-width:900px){
@@ -140,6 +159,8 @@ a{color:inherit}
 .hero{grid-template-columns:1fr;gap:40px;padding-bottom:72px}
 .hero-ph{height:460px;min-height:0;order:2}
 .hero-cta .btn-main{width:100%}
+.rev-cap{padding:0 20px 56px}.rev-t{font-size:56px}
+@keyframes open{from{clip-path:inset(14% 14% 14% 14% round 999px 999px 8px 8px)}to{clip-path:inset(0 0 0 0 round 0 0 0 0)}}
 .facts{grid-template-columns:1fr;gap:20px;padding-bottom:80px}
 .rytual,.builder,.faq-wrap,.book{grid-template-columns:1fr;gap:48px}
 .rytual{padding-top:88px;padding-bottom:88px}.rytual-ph{height:420px}
@@ -169,7 +190,7 @@ a{color:inherit}
 <section id="top" class="hero">
 <div class="hero-text">
 <p class="eyebrow in1">Barber · Lublin, Stare Miasto</p>
-<h1 class="serif h1 in2">Ostry <span class="ul">kant</span>.<br><em>Spokojna</em> głowa.</h1>
+<h1 class="serif h1"><span class="ln"><span class="l1">Ostry <span class="ul">kant</span>.</span></span><span class="ln"><span class="l2"><em>Spokojna</em> głowa.</span></span></h1>
 <p class="lead in3">Strzyżenie, broda i golenie brzytwą u ludzi, którzy robią to od lat. Umawiasz się na godzinę i siadasz w fotelu o tej godzinie.</p>
 <div class="hero-cta in3">
 <a href="#rezerwacja" class="btn btn-main">Zarezerwuj fotel <span aria-hidden="true">→</span></a>
@@ -189,6 +210,14 @@ a{color:inherit}
 <div><p class="serif fact-n">Kawa lub piwo</p><p>w cenie wizyty.</p></div>
 </section>
 
+<section class="reveal" aria-label="Wnętrze salonu">
+<div class="rev-stick">
+<figure class="rev-img"><img src="assets/interior.jpg" alt="Wnętrze barbera z fotelami i lustrami w ciepłym świetle" loading="lazy"></figure>
+<div class="rev-cap"><p class="eyebrow light">Lublin · od 2014</p><p class="serif rev-t">Tu nikt się<br>nie spieszy.</p></div>
+</div>
+</section>
+
+<div class="pole" aria-hidden="true"></div>
 <section id="rytual" class="dark">
 <div class="wrap rytual">
 <figure class="arch rv rytual-ph"><img src="assets/razor.jpg" alt="Barber z tatuażami wykańcza linię włosów brzytwą" loading="lazy"></figure>
@@ -231,14 +260,14 @@ a{color:inherit}
 </section>
 
 <section class="wrap gallery" aria-label="Wnętrze i praca">
-<figure class="ph arch rv"><img src="assets/interior.jpg" alt="Wnętrze barbera z fotelami i lustrami w ciepłym świetle" loading="lazy"><figcaption>Cztery fotele, zero pośpiechu.</figcaption></figure>
+<figure class="ph arch rv"><img src="assets/chair.jpg" alt="Klient odpoczywa w fotelu podczas golenia" loading="lazy"><figcaption>Cztery fotele, zero pośpiechu.</figcaption></figure>
 <figure class="ph arch rv g2"><img src="assets/portrait.jpg" alt="Mężczyzna z przyciętą brodą i krótkimi bokami" loading="lazy"><figcaption>Broda, która trzyma kształt.</figcaption></figure>
-<figure class="ph arch rv"><img src="assets/tools.jpg" alt="Nożyczki i brzytwa na drewnianym blacie" loading="lazy"><figcaption>Narzędzia dezynfekowane po każdym kliencie.</figcaption></figure>
+<figure class="ph arch rv"><img src="assets/razor.jpg" alt="Barber wykańcza linię włosów brzytwą" loading="lazy"><figcaption>Narzędzia dezynfekowane po każdym kliencie.</figcaption></figure>
 </section>
 
 <section class="wrap voucher-wrap">
 <div class="voucher rv">
-<figure class="v-ph"><img src="assets/chair.jpg" alt="Klient w fotelu barberskim pod ciepłym światłem" loading="lazy"></figure>
+<figure class="v-ph"><img src="assets/tools.jpg" alt="Nożyczki i brzytwa na drewnianym blacie" loading="lazy"></figure>
 <div class="v-text">
 <p class="eyebrow">Karta podarunkowa</p>
 <h2 class="serif h2">Prezent, który<br>naprawdę się przyda.</h2>
