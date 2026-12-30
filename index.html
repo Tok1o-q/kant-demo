@@ -28,12 +28,13 @@ a{color:inherit}
 .link{font-weight:600;text-decoration:none;border-bottom:1px solid rgba(27,22,19,.3);padding:6px 0;transition:border-color .5s,color .5s}
 .link:hover{color:#A1522A;border-color:#A1522A}
 :focus-visible{outline:2px solid #A1522A;outline-offset:3px}
-.hdr{max-width:1280px;margin:0 auto;padding:26px 32px;display:flex;align-items:center;gap:32px}
+.hdr-bar{position:sticky;top:0;z-index:30;background:rgba(238,231,218,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(27,22,19,.06)}
+.hdr{max-width:1280px;margin:0 auto;padding:18px 32px;display:flex;align-items:center;gap:32px}
 .logo{display:flex;align-items:baseline;gap:10px;font-size:30px;letter-spacing:.08em;text-decoration:none}
 .logo span{white-space:nowrap;font-family:'Manrope',sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#5E554C}
 .nav{display:flex;gap:30px;margin-left:auto;font-size:15px}
 .nav a{text-decoration:none;color:#5E554C;transition:color .5s}.nav a:hover{color:#1B1613}
-.hero{max-width:1280px;margin:0 auto;padding:24px 32px 96px;display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:end}
+.hero{max-width:1280px;margin:0 auto;padding:48px 32px 96px;display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:end}
 .hero-text{padding-bottom:24px}
 .lead{max-width:470px;margin:32px 0 0;font-size:19px;color:#4A423B}
 .hero-cta{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:40px}
@@ -48,6 +49,26 @@ a{color:inherit}
 .facts>div{border-top:1px solid rgba(27,22,19,.18);padding-top:22px}
 .facts p{margin:0;color:#5E554C;font-size:15px}
 .facts .fact-n{font-size:28px;color:#1B1613;margin-bottom:4px}
+.ul{position:relative;white-space:nowrap}
+.ul::after{content:"";position:absolute;left:2%;right:2%;bottom:.06em;height:.07em;background:#A1522A;border-radius:2px;transform-origin:left;animation:draw 1.4s 1.3s cubic-bezier(.2,.7,.1,1) both}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hero-side{position:relative}
+.badge{position:absolute;left:-58px;bottom:56px;width:150px;height:150px;filter:drop-shadow(0 18px 30px rgba(27,22,19,.25))}
+.spin{transform-origin:100px 100px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sum-line{height:1px;background:rgba(238,231,218,.14);margin:28px 0 0}
+.voucher-wrap{padding-top:120px}
+.voucher{display:grid;grid-template-columns:1fr 1fr;background:#E4D9C6;border-radius:6px;overflow:hidden}
+.v-ph{margin:0;min-height:460px}.v-ph img{width:100%;height:100%;object-fit:cover}
+.v-text{padding:64px 56px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:20px}
+.v-text .eyebrow,.v-text p,.v-text h2{margin:0}.v-text .btn{margin-top:12px}
+.foot{display:block!important}
+.foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px;padding:56px 0 40px;border-top:1px solid rgba(27,22,19,.16)}
+.foot .logo.big{font-size:44px}
+.foot-cols{display:flex;flex-wrap:wrap;gap:56px}
+.foot-cols p{margin:0;color:#4A423B;font-size:15px}.foot-cols a{text-decoration:none}.foot-cols a:hover{color:#A1522A}
+.foot-cols .f-h{margin-bottom:8px;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#A1522A}
+.foot-note{display:block;padding-bottom:8px;font-size:13px;color:#5E554C}
 .dark{background:#1B1613;color:#EEE7DA}
 .rytual{display:grid;grid-template-columns:.8fr 1fr;gap:96px;align-items:center;padding-top:130px;padding-bottom:130px}
 .rytual-ph{height:640px}
@@ -105,7 +126,7 @@ a{color:inherit}
 .fields .btn-main{margin-top:8px;min-height:62px;border:0;cursor:pointer;font:inherit;font-weight:600;font-size:17px}
 .done{padding:44px;border:1px solid rgba(217,146,95,.5);border-radius:6px}
 .done p{margin:0;color:#B9AE9F}.done .serif{font-size:40px;color:#EEE7DA;margin-bottom:10px}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:16px;padding-top:40px;padding-bottom:56px;font-size:13px;color:#5E554C}
+.foot{padding-top:40px;padding-bottom:56px;font-size:13px;color:#5E554C}
 .foot .logo{font-size:24px}
 .fab{position:fixed;right:24px;bottom:24px;z-index:20;animation:fabIn linear both;animation-timeline:scroll(root);animation-range:0px 700px}
 @keyframes fabIn{0%,80%{opacity:0;transform:translateY(16px);pointer-events:none}100%{opacity:1;transform:none}}
@@ -127,6 +148,8 @@ a{color:inherit}
 .gallery{grid-template-columns:1fr;gap:16px}.gallery .ph,.gallery .g2{height:420px}
 .book{padding-top:88px;padding-bottom:88px}
 .fab{left:16px;right:16px;bottom:16px}
+.badge{left:auto;right:12px;bottom:-40px;width:116px;height:116px}.hero{padding-top:28px}
+.voucher{grid-template-columns:1fr}.v-ph{min-height:300px}.v-text{padding:40px 24px}.foot .logo.big{font-size:36px}
 .svc{grid-template-columns:24px 1fr;padding:20px 8px}.svc.on{padding-left:14px}
 .svc-price{grid-column:2;text-align:left;display:flex;gap:10px;align-items:baseline}
 .svc-price b{display:inline;font-size:26px}
@@ -137,16 +160,16 @@ a{color:inherit}
 </head>
 <body>
 <div class="page">
-<header class="hdr">
+<header class="hdr-bar"><div class="hdr">
 <a href="#top" class="logo serif" aria-label="KANT barber &amp; co., na górę">KANT<span>barber &amp; co.</span></a>
 <nav class="nav" aria-label="Menu"><a href="#rytual">Rytuał</a><a href="#cennik">Cennik</a><a href="#pytania">Pytania</a></nav>
 <a href="#rezerwacja" class="btn btn-line">Zarezerwuj</a>
-</header>
+</div></header>
 
 <section id="top" class="hero">
 <div class="hero-text">
 <p class="eyebrow in1">Barber · Lublin, Stare Miasto</p>
-<h1 class="serif h1 in2">Ostry kant.<br><em>Spokojna</em> głowa.</h1>
+<h1 class="serif h1 in2">Ostry <span class="ul">kant</span>.<br><em>Spokojna</em> głowa.</h1>
 <p class="lead in3">Strzyżenie, broda i golenie brzytwą u ludzi, którzy robią to od lat. Umawiasz się na godzinę i siadasz w fotelu o tej godzinie.</p>
 <div class="hero-cta in3">
 <a href="#rezerwacja" class="btn btn-main">Zarezerwuj fotel <span aria-hidden="true">→</span></a>
@@ -154,7 +177,10 @@ a{color:inherit}
 </div>
 <p class="next in3"><span class="dot" aria-hidden="true"></span>Najbliższy wolny termin: dziś, 16:30</p>
 </div>
+<div class="hero-side">
 <figure class="hero-ph arch"><img src="assets/hero.jpg" alt="Barber przycina brodę klienta nożyczkami" class="heroimg"></figure>
+<svg class="badge" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="kc" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><circle cx="100" cy="100" r="98" fill="#A1522A"/><g class="spin"><text font-family="Manrope, sans-serif" font-size="13.5" font-weight="600" letter-spacing="4.6" fill="#FBF6EE"><textPath href="#kc">BARBER &amp; CO. · LUBLIN · OD 2014 · </textPath></text></g><path d="M78 122 L122 78 M84 78 a8 8 0 1 0 0.1 0 M84 122 a8 8 0 1 0 0.1 0" stroke="#FBF6EE" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+</div>
 </section>
 
 <section class="facts" aria-label="Dlaczego KANT">
@@ -193,6 +219,7 @@ a{color:inherit}
 <p class="eyebrow">Twoja wizyta</p>
 <p class="serif sum-name"><span class="js-name"></span></p>
 <p class="sum-meta"><span class="js-meta"></span></p>
+<div class="sum-line" aria-hidden="true"></div>
 <p class="slots-lbl">Wolne terminy</p>
 <div class="slots" id="slots" role="radiogroup" aria-label="Termin">
 
@@ -207,6 +234,18 @@ a{color:inherit}
 <figure class="ph arch rv"><img src="assets/interior.jpg" alt="Wnętrze barbera z fotelami i lustrami w ciepłym świetle" loading="lazy"><figcaption>Cztery fotele, zero pośpiechu.</figcaption></figure>
 <figure class="ph arch rv g2"><img src="assets/portrait.jpg" alt="Mężczyzna z przyciętą brodą i krótkimi bokami" loading="lazy"><figcaption>Broda, która trzyma kształt.</figcaption></figure>
 <figure class="ph arch rv"><img src="assets/tools.jpg" alt="Nożyczki i brzytwa na drewnianym blacie" loading="lazy"><figcaption>Narzędzia dezynfekowane po każdym kliencie.</figcaption></figure>
+</section>
+
+<section class="wrap voucher-wrap">
+<div class="voucher rv">
+<figure class="v-ph"><img src="assets/chair.jpg" alt="Klient w fotelu barberskim pod ciepłym światłem" loading="lazy"></figure>
+<div class="v-text">
+<p class="eyebrow">Karta podarunkowa</p>
+<h2 class="serif h2">Prezent, który<br>naprawdę się przyda.</h2>
+<p class="muted">Voucher na dowolną usługę, ważny 6 miesięcy. Wysyłamy go SMS-em w kilka minut albo w eleganckiej kopercie do odbioru w salonie.</p>
+<a href="#rezerwacja" class="btn btn-main">Zamów voucher <span aria-hidden="true">→</span></a>
+</div>
+</div>
 </section>
 
 <section id="pytania" class="wrap sect faq-wrap">
@@ -234,8 +273,15 @@ a{color:inherit}
 </section>
 
 <footer class="wrap foot">
-<span class="logo serif">KANT<span>barber &amp; co.</span></span>
-<span>Demo tok1o studio. Nazwa, ceny i terminy przykładowe, zdjęcia z Unsplash.</span>
+<div class="foot-top">
+<span class="logo serif big">KANT<span>barber &amp; co.</span></span>
+<div class="foot-cols">
+<div><p class="f-h">Adres</p><p>ul. Grodzka 14<br>20-112 Lublin</p></div>
+<div><p class="f-h">Godziny</p><p>pon–pt 9:00–20:00<br>sob 9:00–16:00</p></div>
+<div><p class="f-h">Kontakt</p><p><a href="tel:+48000000000">+48 [TELEFON]</a><br><a href="#top">Instagram</a></p></div>
+</div>
+</div>
+<span class="foot-note">Demo tok1o studio. Nazwa, ceny i terminy przykładowe, zdjęcia z Unsplash.</span>
 </footer>
 <a href="#rezerwacja" class="btn btn-main fab">Zarezerwuj fotel <span aria-hidden="true">→</span></a>
 </div>
